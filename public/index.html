@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>打地鼠游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mode-select-screen" id="modeSelectScreen">
+    <h1 class="game-title">打地鼠</h1>
+    <div class="mode-buttons">
+      <button id="singlePlayerBtn" class="mode-btn">
+        <span class="mode-icon">👤</span>
+        <span class="mode-text">单人模式</span>
+      </button>
+      <button id="multiPlayerBtn" class="mode-btn">
+        <span class="mode-icon">👥</span>
+        <span class="mode-text">双人对抗</span>
+      </button>
+    </div>
+    <button id="showLeaderboardFromMenu" class="btn btn-secondary menu-leaderboard-btn">排行榜</button>
+  </div>
+
+  <div class="game-screen hidden" id="gameScreen">
+    <div class="game-container single-player" id="singlePlayerContainer">
+      <header class="game-header">
+        <h1>打地鼠</h1>
+        <div class="game-info">
+          <div class="info-item">
+            <span class="label">得分:</span>
+            <span id="score1" class="value">0</span>
+          </div>
+          <div class="info-item">
+            <span class="label">时间:</span>
+            <span id="timer" class="value">30</span>
+            <span class="unit">秒</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-board" id="gameBoard1">
+      </div>
+
+      <div class="game-controls">
+        <button id="startBtn1" class="btn btn-primary">开始游戏</button>
+        <button id="backToMenu1" class="btn btn-secondary">返回</button>
+      </div>
+    </div>
+
+    <div class="multiplayer-container hidden" id="multiPlayerContainer">
+      <div class="versus-header">
+        <div class="player-indicator player1-indicator">
+          <span class="player-label">玩家1</span>
+          <span id="multiScore1" class="multi-score">0</span>
+        </div>
+        <div class="vs-text">VS</div>
+        <div class="player-indicator player2-indicator">
+          <span class="player-label">玩家2</span>
+          <span id="multiScore2" class="multi-score">0</span>
+        </div>
+      </div>
+      <div class="multi-timer">
+        <span id="multiTimer" class="multi-timer-value">30</span>
+        <span class="multi-timer-unit">秒</span>
+      </div>
+
+      <div class="multi-game-area">
+        <div class="player-side player1-side" id="player1Side">
+          <div class="side-label side-label-p1">玩家1</div>
+          <div class="game-board multi-board" id="gameBoardP1">
+          </div>
+        </div>
+        
+        <div class="divider-line"></div>
+        
+        <div class="player-side player2-side" id="player2Side">
+          <div class="side-label side-label-p2">玩家2</div>
+          <div class="game-board multi-board" id="gameBoardP2">
+          </div>
+        </div>
+      </div>
+
+      <div class="multi-controls">
+        <button id="startMultiBtn" class="btn btn-primary">开始比赛</button>
+        <button id="backToMenu2" class="btn btn-secondary">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameOverModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="gameOverTitle">游戏结束!</h2>
+      <div id="winnerDisplay" class="winner-display hidden">
+        <div class="winner-animation" id="winnerAnimation"></div>
+      </div>
+      <p class="final-score" id="singleFinalScore">你的得分: <span id="finalScore1">0</span></p>
+      <div class="multi-final-scores hidden" id="multiFinalScores">
+        <div class="final-player-score">
+          <span class="final-player-label">玩家1:</span>
+          <span id="finalScoreP1" class="final-score-value">0</span>
+        </div>
+        <div class="final-player-score">
+          <span class="final-player-label">玩家2:</span>
+          <span id="finalScoreP2" class="final-score-value">0</span>
+        </div>
+      </div>
+      <div class="score-input hidden" id="scoreInput">
+        <input type="text" id="playerName" placeholder="输入你的名字 (最多10个字符)" maxlength="10">
+        <button id="saveScoreBtn" class="btn btn-primary">保存分数</button>
+      </div>
+      <div class="modal-buttons">
+        <button id="restartBtn" class="btn btn-primary">再来一局</button>
+        <button id="closeModalBtn" class="btn btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="leaderboardModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>排行榜</h2>
+      <div class="leaderboard-list" id="leaderboardList">
+        <p>加载中...</p>
+      </div>
+      <button id="closeLeaderboardBtn" class="btn btn-secondary">关闭</button>
+    </div>
+  </div>
+
+  <div class="hit-effect" id="hitEffect"></div>
+  <div class="miss-effect" id="missEffect"></div>
+  <div class="bomb-effect" id="bombEffect"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
